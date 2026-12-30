@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Брони билетов на рейсы</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ffc917'/><path d='M4 3h5a3 3 0 0 1 0 6H6v4H4z' fill='%2317232e'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Брони билетов на рейсы</h1>
+    <p>Личный кабинет сотрудника авиакомпании</p>
+  </header>
+
+  <main class="layout">
+    <section class="flights" aria-labelledby="flights-title">
+      <div class="section-head">
+        <h2 id="flights-title">Рейсы</h2>
+        <button type="button" class="btn btn-primary" id="add-flight">Добавить рейс</button>
+      </div>
+      <div id="flight-list"></div>
+    </section>
+
+    <section class="details" id="details" aria-label="Выбранный рейс" tabindex="-1"></section>
+  </main>
+
+  <!-- Добавление и редактирование рейса -->
+  <dialog id="flight-dialog" aria-labelledby="flight-dialog-title">
+    <form method="dialog" novalidate>
+      <h2 id="flight-dialog-title"></h2>
+      <label class="field" data-only-edit>
+        <span>ID рейса</span>
+        <input name="id" readonly>
+      </label>
+      <label class="field">
+        <span>Пункт назначения</span>
+        <input name="destination" autofocus maxlength="100" autocomplete="off" required>
+      </label>
+      <label class="field">
+        <span>Дата и время вылета</span>
+        <input name="departureAt" type="datetime-local" required>
+      </label>
+      <label class="field">
+        <span>Самолёт</span>
+        <select name="airplaneId" required></select>
+      </label>
+      <p class="warning" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn" data-close>Отмена</button>
+        <button type="submit" class="btn btn-primary"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Редактирование брони -->
+  <dialog id="booking-dialog" aria-labelledby="booking-dialog-title">
+    <form method="dialog" novalidate>
+      <h2 id="booking-dialog-title">Изменить бронь</h2>
+      <label class="field">
+        <span>ID брони</span>
+        <input name="id" readonly>
+      </label>
+      <label class="field">
+        <span>ФИО</span>
+        <input name="passengerName" autofocus maxlength="150" autocomplete="off" required>
+      </label>
+      <p class="warning" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn" data-close>Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Перенос брони на другой рейс -->
+  <dialog id="transfer-dialog" aria-labelledby="transfer-dialog-title">
+    <form method="dialog" novalidate>
+      <h2 id="transfer-dialog-title">Перенести бронь</h2>
+      <p id="transfer-from"></p>
+      <label class="field">
+        <span>Новый рейс</span>
+        <select name="flightId" required></select>
+      </label>
+      <p class="warning" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn" data-close>Отмена</button>
+        <button type="submit" class="btn btn-primary">Перенести</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Подтверждение действия -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button class="btn" value="cancel">Отмена</button>
+        <button class="btn btn-danger" value="ok" id="confirm-ok"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

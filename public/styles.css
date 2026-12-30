@@ -1,0 +1,225 @@
+/* Шрифты лежат в проекте, поэтому страница одинаково выглядит и без интернета. */
+@font-face { font-family: "Fira Sans"; font-weight: 400; src: url(fonts/fira-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-weight: 400; src: url(fonts/fira-sans-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: "Fira Sans"; font-weight: 600; src: url(fonts/fira-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-weight: 600; src: url(fonts/fira-sans-cyrillic-600-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: "Fira Sans Condensed"; font-weight: 600; src: url(fonts/fira-sans-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fira Sans Condensed"; font-weight: 600; src: url(fonts/fira-sans-condensed-cyrillic-600-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116; }
+
+/* Палитра аэропортовых указателей: чёрный по жёлтому на спокойном сером. */
+:root {
+  --ink: #17232e;
+  --ink-soft: #52616e;
+  --sign: #ffc917;
+  --sign-dark: #eab400;
+  --floor: #e9edf0;
+  --paper: #ffffff;
+  --line: #cbd3d9;
+  --control: #7b8994;
+  --stop: #a3211b;
+  --stop-soft: #fbe9e7;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--floor);
+  color: var(--ink);
+  font: 400 16px/1.45 "Fira Sans", "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-weight: 600; line-height: 1.2; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Шапка */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 18px 32px;
+  background: var(--sign);
+}
+.topbar h1 { font-size: 24px; }
+
+/* Две колонки: список рейсов и выбранный рейс */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 32px 80px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.section-head h2 { font-size: 22px; }
+
+/* Список рейсов */
+.day + .day { margin-top: 22px; }
+.day h3 { margin-bottom: 6px; font-size: 15px; font-weight: 400; color: var(--ink-soft); }
+.day li { border-top: 1px solid var(--line); }
+.day li:last-child { border-bottom: 1px solid var(--line); }
+
+.flight-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.flight-row:hover { background: var(--paper); }
+.flight-row[aria-current="true"] { background: var(--ink); color: var(--paper); }
+.flight-time { font: 600 28px/1 "Fira Sans Condensed", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; }
+.flight-main { display: grid; }
+.flight-destination { font-weight: 600; overflow-wrap: anywhere; }
+.flight-plane, .flight-seats { font-size: 14px; color: var(--ink-soft); }
+.flight-seats.is-full { color: var(--stop); font-weight: 600; }
+.flight-row[aria-current="true"] :is(.flight-plane, .flight-seats) { color: #c9d3da; }
+.flight-row[aria-current="true"] .is-full { color: var(--sign); }
+
+/* Выбранный рейс */
+.details { padding: 28px 32px 32px; background: var(--paper); outline: none; }
+.details-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.details-head h2 { font: 600 40px/1.05 "Fira Sans Condensed", "Arial Narrow", sans-serif; overflow-wrap: anywhere; }
+.departure { margin-top: 6px; font-size: 18px; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 20px; }
+.facts dt { font-size: 14px; color: var(--ink-soft); }
+.facts dd { overflow-wrap: anywhere; }
+
+/* Схема салона: места идут от носа к хвосту */
+.occupancy { margin-top: 24px; }
+.occupancy p { margin-top: 8px; font-size: 15px; }
+.cabin {
+  --seat: 12px;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--seat);
+  gap: 4px;
+  max-width: 100%;
+  padding: 10px 22px 10px 44px;
+  border: 2px solid var(--ink);
+  border-radius: 70px 14px 14px 70px;
+}
+.cabin i { height: var(--seat); border-radius: 3px; background: #d5dce1; }
+.cabin i.taken { background: var(--ink); }
+.cabin-1 { --seat: 20px; }
+/* В ряду 4 или 6 кресел, посередине проход */
+.cabin-4 { grid-template-rows: repeat(4, var(--seat)); }
+.cabin-6 { grid-template-rows: repeat(6, var(--seat)); }
+.cabin-4, .cabin-6 { padding-bottom: 18px; }
+.cabin-4 i:nth-child(4n + 3), .cabin-4 i:nth-child(4n),
+.cabin-6 i:nth-child(6n + 4), .cabin-6 i:nth-child(6n + 5), .cabin-6 i:nth-child(6n) { transform: translateY(8px); }
+
+/* Брони */
+.bookings-title { margin: 32px 0 12px; font-size: 20px; }
+.booking-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+.booking-form .warning { grid-column: 1 / -1; }
+
+.bookings { margin-top: 20px; border-top: 1px solid var(--line); }
+.bookings li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.booking-main { display: grid; min-width: 0; }
+.booking-name { font-weight: 600; overflow-wrap: anywhere; }
+.booking-id { font-size: 14px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.empty { padding: 20px 0; color: var(--ink-soft); }
+
+/* Кнопки и поля */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  background: var(--paper);
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--ink); background: var(--floor); }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn-primary { border-color: var(--sign); background: var(--sign); font-weight: 600; }
+.btn-primary:hover { border-color: var(--sign-dark); background: var(--sign-dark); }
+.btn-danger { color: var(--stop); }
+.btn-danger:hover { border-color: var(--stop); background: var(--stop-soft); }
+.btn-small { min-height: 34px; padding: 4px 12px; font-size: 15px; }
+
+.field { display: grid; gap: 4px; }
+.field span { font-size: 15px; }
+.field :is(input, select) {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.field input[readonly] { border-color: var(--line); background: var(--floor); color: var(--ink-soft); }
+
+.warning {
+  padding: 10px 14px;
+  border-left: 4px solid var(--stop);
+  background: var(--stop-soft);
+  color: #7c1712;
+}
+
+/* Окна и уведомления */
+dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: 24px;
+  border: 0;
+  border-top: 8px solid var(--sign);
+  color: var(--ink);
+}
+dialog::backdrop { background: rgb(23 35 46 / .55); }
+dialog form { display: grid; gap: 16px; }
+dialog h2 { font-size: 22px; }
+dialog .actions { justify-content: flex-end; margin-top: 4px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateX(-50%);
+}
+.toast-warning { background: var(--stop); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 80px; }
+  .topbar { padding: 16px; }
+  .details { padding: 20px 16px; scroll-margin-top: 0; }
+  .details-head h2 { font-size: 34px; }
+  .booking-form { grid-template-columns: minmax(0, 1fr); }
+  .cabin { --seat: 7px; gap: 2px; padding: 8px 10px 8px 24px; }
+  .cabin-1 { --seat: 18px; gap: 4px; }
+  .cabin-4, .cabin-6 { padding-bottom: 16px; }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "trvp-016",
+  "version": "1.0.0",
+  "description": "ДЗ по курсу «Технологии разработки веб-приложений», вариант ТРВП-016: брони билетов на рейсы",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "db:init": "node scripts/init-db.js",
+    "db:reset": "node scripts/init-db.js --reset",
+    "start": "node server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
+  }
+}
