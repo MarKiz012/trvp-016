@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
 
-// ---------- Настройки (из файла .env в корне проекта) ----------
+// Настройки (из файла .env в корне проекта)
 
 const envPath = fileURLToPath(new URL('../.env', import.meta.url));
 if (existsSync(envPath)) {
@@ -26,7 +26,7 @@ export const config = {
   },
 };
 
-// ---------- Ошибки ----------
+// Ошибки
 
 // Ошибка, текст которой можно показать пользователю.
 export class AppError extends Error {
@@ -59,7 +59,7 @@ export function explainDbError(err) {
   }
 }
 
-// ---------- Подключение к MySQL ----------
+// Подключение к MySQL
 
 // Столбец DATETIME драйвер сам превращает в объект Date и обратно.
 export const pool = mysql.createPool({ ...config.db, charset: 'utf8mb4' });
@@ -91,7 +91,7 @@ export async function changeData(action) {
   }
 }
 
-// ---------- Проверка строк, пришедших от клиента ----------
+// Проверка строк, пришедших от клиента
 
 // Убирает пробелы по краям и повторные пробелы внутри строки.
 export function cleanString(value) {

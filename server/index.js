@@ -10,14 +10,14 @@ const app = express();
 app.use(express.json());
 app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
 
-// ---------- Самолёты: перечень задан изначально, поэтому только чтение ----------
+// Самолёты: перечень задан изначально, поэтому только чтение
 
 app.get('/api/airplanes', async (req, res) => {
   const [rows] = await pool.query('SELECT id, name, capacity FROM airplanes ORDER BY capacity');
   res.json(rows);
 });
 
-// ---------- Рейсы ----------
+// Рейсы
 
 app.get('/api/flights', async (req, res) => {
   res.json(await flights.listFlights());
@@ -41,7 +41,7 @@ app.delete('/api/flights/:id', async (req, res) => {
   res.status(204).end();
 });
 
-// ---------- Брони ----------
+// Брони
 
 app.get('/api/flights/:id/bookings', async (req, res) => {
   res.json(await bookings.listBookings(req.params.id));
@@ -61,7 +61,7 @@ app.delete('/api/bookings/:id', async (req, res) => {
   res.status(204).end();
 });
 
-// ---------- Ошибки ----------
+// Ошибки
 
 app.use('/api', () => {
   throw new AppError(404, 'NOT_FOUND', 'Такого адреса в API нет.');
@@ -80,7 +80,7 @@ app.use((err, req, res, next) => {
   res.status(error.status).json({ error: { code: error.code, message: error.message } });
 });
 
-// ---------- Запуск ----------
+// Запуск
 
 try {
   await pool.query('SELECT 1 FROM bookings LIMIT 1');

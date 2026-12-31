@@ -1,6 +1,6 @@
 // Клиентская часть: обращается к API, хранит состояние, рисует страницу, обрабатывает действия.
 
-// ---------- Обращения к REST API ----------
+// Обращения к REST API
 
 async function request(method, path, body) {
   let response;
@@ -37,7 +37,7 @@ const api = {
   deleteBooking: (id) => request('DELETE', `/bookings/${id}`),
 };
 
-// ---------- Создание элементов и форматирование ----------
+// Создание элементов и форматирование
 
 // h('button', { className: 'btn', onclick: fn }, 'Текст') -> HTML-элемент.
 // Текст вставляется как текст, а не как разметка, поэтому ввод пользователя безопасен.
@@ -77,7 +77,7 @@ function plural(count, one, few, many) {
 const seats = (count) => plural(count, 'место', 'места', 'мест');
 const bookingsCount = (count) => plural(count, 'бронь', 'брони', 'броней');
 
-// ---------- Окна и уведомления ----------
+// Окна и уведомления
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -149,7 +149,7 @@ function fillSelect(select, placeholder, items) {
   select.replaceChildren(h('option', { value: '' }, placeholder), ...items);
 }
 
-// ---------- Состояние ----------
+// Состояние
 
 const state = {
   airplanes: [],
@@ -163,7 +163,7 @@ const details = document.querySelector('#details');
 
 const selectedFlight = () => state.flights.find((flight) => flight.id === state.selectedId);
 
-// ---------- Загрузка данных ----------
+// Загрузка данных
 
 // Дата вылета приходит строкой ISO, на клиенте это объект Date.
 const parseFlight = (flight) => ({ ...flight, departureAt: new Date(flight.departureAt) });
@@ -188,7 +188,7 @@ async function selectFlight(id) {
   }
 }
 
-// ---------- Список рейсов ----------
+// Список рейсов
 
 function renderFlights() {
   if (state.flights.length === 0) {
@@ -227,7 +227,7 @@ function renderFlightRow(flight) {
         isFull ? 'мест нет' : `свободно ${flight.freeSeats}`)));
 }
 
-// ---------- Выбранный рейс ----------
+// Выбранный рейс
 
 function renderDetails() {
   const flight = selectedFlight();
@@ -303,7 +303,7 @@ function renderBookings() {
         h('button', { type: 'button', className: 'btn btn-small btn-danger', onclick: () => removeBooking(booking) }, 'Удалить')))));
 }
 
-// ---------- Действия с рейсами ----------
+// Действия с рейсами
 
 // flight = null — добавление нового рейса, иначе редактирование.
 function openFlightDialog(flight, onSave) {
@@ -356,7 +356,7 @@ async function removeFlight(flight) {
   if (agreed) await run(() => api.deleteFlight(flight.id), 'Рейс удалён');
 }
 
-// ---------- Действия с бронями ----------
+// Действия с бронями
 
 function editBooking(booking) {
   openFormDialog('#booking-dialog', { id: booking.id, passengerName: booking.passengerName }, async ({ passengerName }) => {
@@ -405,7 +405,7 @@ async function run(action, successMessage) {
   await refresh().catch((err) => showToast(err.message, true));
 }
 
-// ---------- Запуск ----------
+// Запуск
 
 document.querySelector('#add-flight').onclick = addFlight;
 
